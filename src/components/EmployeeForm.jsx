@@ -33,6 +33,10 @@ export default function EmployeeForm({ onSubmit, departments, editingEmployee, o
         // Call parent-provided function
         onSubmit(payload, editingEmployee?.EmployeeId);
         // Clear form after submit
+        resetForm();
+    };
+
+    const resetForm=() => {
         setEmployeeName("");
         setDesignation("");
         setDateOfJoining("");
@@ -40,6 +44,7 @@ export default function EmployeeForm({ onSubmit, departments, editingEmployee, o
         setIsActive(true);
         setDepartmentId("");
     };
+
     return (
         <div className="card shadow-sm">
             <div className="card-body">
@@ -88,8 +93,10 @@ export default function EmployeeForm({ onSubmit, departments, editingEmployee, o
                         {editingEmployee ? "Update" : "Create"}
                     </button>
                     {editingEmployee && (
-                        <button type="button" className="btn btn-secondary" onClick={onCancel}>
-                            Cancel
+                        <button type="button" className="btn btn-secondary" 
+                            onClick={() => {resetForm();   
+                            onCancel();       
+                         }}>Cancel
                         </button>
                     )}
                 </form>
